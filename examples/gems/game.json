@@ -1,0 +1,7 @@
+{
+  "title": "Glintwood",
+  "size": [360, 640],
+  "pixel": false,
+  "scripts": ["data.js", "art.js", "fx.js", "ui.js", "levels.js", "save.js", "scene.js", "board.js", "resolve.js", "boardview.js", "hud.js", "cards.js", "map.js", "input.js", "main.js"],
+  "kits": []
+}

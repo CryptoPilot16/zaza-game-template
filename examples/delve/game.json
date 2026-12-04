@@ -1,0 +1,7 @@
+{
+  "title": "Emberdeep",
+  "size": [640, 360],
+  "pixel": true,
+  "scripts": ["data.js", "powers.js", "monsters.js", "util.js", "ui.js", "fx.js", "save.js", "floor.js", "roomview.js", "hero.js", "shots.js", "enemies.js", "boss.js", "loot.js", "run.js", "cards.js", "hud.js", "village.js", "panels.js", "main.js"],
+  "kits": ["dungeon", "town", "ui", "icons"]
+}

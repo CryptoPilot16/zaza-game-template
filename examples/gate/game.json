@@ -1,0 +1,7 @@
+{
+  "title": "Briar Gate",
+  "size": [640, 360],
+  "pixel": false,
+  "scripts": ["data.js", "maps.js", "save.js", "ui.js", "fx.js", "art.js", "ground.js", "waves.js", "battle.js", "enemies.js", "towers.js", "shots.js", "powers.js", "hud.js", "rings.js", "cards.js", "mapscreen.js", "tree.js", "view.js", "main.js"],
+  "kits": ["td", "ui", "icons"]
+}

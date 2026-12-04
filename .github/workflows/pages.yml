@@ -1,0 +1,61 @@
+# Puts the game online with GitHub Pages (free for public repos) each time main changes: runs the checks, copies in the
+# art kit pictures the game uses (tools/get-art.mjs), then publishes this folder. A build that fails the checks stays offline.
+# Once, first: Settings → Pages → Build and deployment → Source: GitHub Actions.
+name: Put the game online
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      pages: ${{ steps.pages.outputs.on }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check the games
+        run: node tools/check.mjs
+      - name: Is GitHub Pages on?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          kind=$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null || true)
+          if [ "$kind" = "workflow" ]; then echo "on=yes" >> "$GITHUB_OUTPUT"
+          elif [ -n "$kind" ]; then echo "on=no" >> "$GITHUB_OUTPUT"; echo "::warning::GitHub Pages is set to deploy from a branch. Set Settings → Pages → Source to GitHub Actions, then run this again (Actions → Put the game online → Run workflow)."
+          else echo "on=no" >> "$GITHUB_OUTPUT"; echo "::warning::GitHub Pages isn't on yet. Turn it on: Settings → Pages → Source: GitHub Actions. Then run this again (Actions → Put the game online → Run workflow)."
+          fi
+      - name: Copy in the art
+        if: steps.pages.outputs.on == 'yes'
+        run: node tools/get-art.mjs
+      - uses: actions/configure-pages@v5
+        if: steps.pages.outputs.on == 'yes'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.on == 'yes'
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.pages == 'yes'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,7 @@
+{
+  "title": "Willow Pier",
+  "size": [360, 640],
+  "pixel": false,
+  "scripts": ["data.js", "fx.js", "sea.js", "life.js", "hook.js", "hud.js", "main.js"],
+  "kits": ["fish"]
+}

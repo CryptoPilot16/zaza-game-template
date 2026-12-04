@@ -1,0 +1,5 @@
+# The art kit pictures are copied in by tools/get-art.mjs (when the game goes online, or to play locally): not kept in git
+/kits/*/
+!/kits/fonts/
+node_modules/
+.DS_Store

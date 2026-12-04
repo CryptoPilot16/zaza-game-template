@@ -1,0 +1,7 @@
+{
+  "title": "Lucky 21",
+  "size": [640, 360],
+  "pixel": false,
+  "scripts": ["deck.js", "fx.js", "table.js", "ui.js", "play.js", "main.js"],
+  "kits": ["cards"]
+}

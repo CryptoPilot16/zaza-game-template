@@ -1,0 +1,7 @@
+{
+  "title": "Blank Canvas",
+  "size": [480, 320],
+  "pixel": true,
+  "scripts": ["main.js"],
+  "kits": []
+}
